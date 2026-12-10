@@ -1,6 +1,6 @@
 # Instructions for AI assistants
 
-This repo is a **redacted** copy of a private one. **A redaction must happen
+This repo is a **public, redacted** copy of a private one. Anyone can read it. **A redaction must happen
 before every commit.**
 
 ## Before every commit
