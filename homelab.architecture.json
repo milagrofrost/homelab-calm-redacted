@@ -276,6 +276,18 @@
       }
     },
     {
+      "unique-id": "dynamic-dns",
+      "node-type": "service",
+      "name": "Dynamic DNS updater",
+      "description": "Keeps public DNS records current.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
       "unique-id": "apps",
       "node-type": "system",
       "name": "Applications",
@@ -315,10 +327,178 @@
       }
     },
     {
+      "unique-id": "changedetection",
+      "node-type": "service",
+      "name": "changedetection.io",
+      "description": "Watches web pages for changes.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "code-server",
+      "node-type": "service",
+      "name": "code-server",
+      "description": "Code editor in the browser.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "qdirstat",
+      "node-type": "service",
+      "name": "qDirStat",
+      "description": "Shows what is using disk space.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "excalidraw",
+      "node-type": "service",
+      "name": "Excalidraw",
+      "description": "Whiteboard for diagrams.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "esphome",
+      "node-type": "service",
+      "name": "ESPHome",
+      "description": "Manages small home sensor devices.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "ftp-server",
+      "node-type": "service",
+      "name": "Pure-FTPd",
+      "description": "File transfer server.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
       "unique-id": "home-automation",
       "node-type": "service",
       "name": "Home automation",
       "description": "Example application.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "photo-sync",
+      "node-type": "service",
+      "name": "Photo sync",
+      "description": "Downloads photos from a cloud photo service.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "watchyourlan",
+      "node-type": "service",
+      "name": "WatchYourLAN",
+      "description": "Lists devices on the network.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "minecraft",
+      "node-type": "service",
+      "name": "Minecraft",
+      "description": "Game server.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "minecraft-2",
+      "node-type": "service",
+      "name": "Minecraft (second world)",
+      "description": "Game server.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "mosquitto",
+      "node-type": "service",
+      "name": "Mosquitto",
+      "description": "MQTT message broker.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "mybibliotheca",
+      "node-type": "service",
+      "name": "MyBibliotheca",
+      "description": "Personal book library.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "library-database",
+      "node-type": "database",
+      "name": "Library database",
+      "description": "PostgreSQL database for MyBibliotheca.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "library-cache",
+      "node-type": "database",
+      "name": "Library cache",
+      "description": "Redis cache for MyBibliotheca.",
       "metadata": [
         {
           "layer": "Application",
@@ -349,6 +529,102 @@
           "runs-on": "Kubernetes"
         }
       ]
+    },
+    {
+      "unique-id": "stirling-pdf",
+      "node-type": "service",
+      "name": "Stirling PDF",
+      "description": "PDF tools.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "plex",
+      "node-type": "service",
+      "name": "Plex",
+      "description": "Media server.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "samba",
+      "node-type": "service",
+      "name": "Samba",
+      "description": "Windows file sharing.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "speedtest-tracker",
+      "node-type": "service",
+      "name": "Speedtest Tracker",
+      "description": "Records internet speed over time.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "hubble-ui",
+      "node-type": "service",
+      "name": "Hubble UI",
+      "description": "Shows cluster network traffic.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "headlamp",
+      "node-type": "service",
+      "name": "Headlamp",
+      "description": "Kubernetes dashboard.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "photo-service",
+      "node-type": "system",
+      "name": "Cloud photo service",
+      "description": "Where photos are synced from.",
+      "metadata": [
+        {
+          "layer": "Edge",
+          "runs-on": "Cloud service"
+        }
+      ]
+    },
+    {
+      "unique-id": "reflector",
+      "node-type": "service",
+      "name": "Reflector",
+      "description": "Copies settings between namespaces.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Kubernetes"
+        }
+      ]
     }
   ],
   "relationships": [
@@ -359,9 +635,7 @@
         "interacts": {
           "actor": "home-user",
           "nodes": [
-            "home-automation",
-            "model-server",
-            "chat-ui"
+            "apps"
           ]
         }
       }
@@ -443,7 +717,11 @@
             "cert-manager",
             "external-dns",
             "tunnel-connector",
-            "apps"
+            "dynamic-dns",
+            "apps",
+            "hubble-ui",
+            "headlamp",
+            "reflector"
           ]
         }
       }
@@ -538,6 +816,21 @@
       "protocol": "HTTPS"
     },
     {
+      "unique-id": "dynamic-dns-to-cloudflare",
+      "description": "Updates public DNS records.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "dynamic-dns"
+          },
+          "destination": {
+            "node": "cloudflare"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
       "unique-id": "apps-to-storage-server",
       "description": "Apps store their data on the storage server.",
       "relationship-type": {
@@ -559,10 +852,84 @@
         "composed-of": {
           "container": "apps",
           "nodes": [
+            "changedetection",
+            "code-server",
+            "qdirstat",
+            "excalidraw",
+            "esphome",
+            "ftp-server",
             "home-automation",
+            "photo-sync",
+            "watchyourlan",
+            "minecraft",
+            "minecraft-2",
+            "mosquitto",
+            "mybibliotheca",
+            "library-database",
+            "library-cache",
             "model-server",
-            "chat-ui"
+            "chat-ui",
+            "stirling-pdf",
+            "plex",
+            "samba",
+            "speedtest-tracker"
           ]
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-changedetection",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "changedetection"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-qdirstat",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "qdirstat"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-excalidraw",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "excalidraw"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-esphome",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "esphome"
+          }
         }
       }
     },
@@ -576,6 +943,34 @@
           },
           "destination": {
             "node": "home-automation"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-watchyourlan",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "watchyourlan"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-mybibliotheca",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "mybibliotheca"
           }
         }
       }
@@ -595,6 +990,34 @@
       }
     },
     {
+      "unique-id": "tunnel-connector-to-stirling-pdf",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "stirling-pdf"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-speedtest-tracker",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "speedtest-tracker"
+          }
+        }
+      }
+    },
+    {
       "unique-id": "chat-ui-to-model-server",
       "description": "Sends model requests.",
       "relationship-type": {
@@ -608,6 +1031,51 @@
         }
       },
       "protocol": "HTTP"
+    },
+    {
+      "unique-id": "mybibliotheca-to-library-database",
+      "description": "Stores data.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "mybibliotheca"
+          },
+          "destination": {
+            "node": "library-database"
+          }
+        }
+      },
+      "protocol": "TCP"
+    },
+    {
+      "unique-id": "mybibliotheca-to-library-cache",
+      "description": "Caches data.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "mybibliotheca"
+          },
+          "destination": {
+            "node": "library-cache"
+          }
+        }
+      },
+      "protocol": "TCP"
+    },
+    {
+      "unique-id": "photo-sync-to-photo-service",
+      "description": "Downloads photos.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "photo-sync"
+          },
+          "destination": {
+            "node": "photo-service"
+          }
+        }
+      },
+      "protocol": "HTTPS"
     }
   ],
   "flows": [
