@@ -1,0 +1,481 @@
+{
+  "$schema": "https://calm.finos.org/release/1.0/meta/calm.json",
+  "nodes": [
+    {
+      "unique-id": "home-user",
+      "node-type": "actor",
+      "name": "Home user",
+      "description": "Someone using the lab from the local network."
+    },
+    {
+      "unique-id": "remote-user",
+      "node-type": "actor",
+      "name": "Remote user",
+      "description": "Someone using the lab from elsewhere."
+    },
+    {
+      "unique-id": "cloudflare",
+      "node-type": "system",
+      "name": "Cloudflare",
+      "description": "DNS, sign-in and tunnels in front of published apps."
+    },
+    {
+      "unique-id": "lets-encrypt",
+      "node-type": "system",
+      "name": "Certificate authority",
+      "description": "Issues TLS certificates."
+    },
+    {
+      "unique-id": "router-device",
+      "node-type": "system",
+      "name": "Router hardware",
+      "description": "A small computer that runs the home network."
+    },
+    {
+      "unique-id": "router-os",
+      "node-type": "service",
+      "name": "OpenWrt",
+      "description": "Router operating system."
+    },
+    {
+      "unique-id": "bgp-daemon",
+      "node-type": "service",
+      "name": "BGP daemon",
+      "description": "Learns service routes from the cluster."
+    },
+    {
+      "unique-id": "dns-server",
+      "node-type": "service",
+      "name": "DNS server",
+      "description": "Answers internal names."
+    },
+    {
+      "unique-id": "hypervisor-host",
+      "node-type": "system",
+      "name": "Hypervisor host",
+      "description": "Physical machine running the virtual machines."
+    },
+    {
+      "unique-id": "hypervisor",
+      "node-type": "service",
+      "name": "Proxmox VE",
+      "description": "Virtualization platform."
+    },
+    {
+      "unique-id": "k8s-cluster",
+      "node-type": "system",
+      "name": "Kubernetes cluster",
+      "description": "Runs the applications."
+    },
+    {
+      "unique-id": "control-plane",
+      "node-type": "system",
+      "name": "Control plane VM",
+      "description": "Kubernetes control plane."
+    },
+    {
+      "unique-id": "worker-1",
+      "node-type": "system",
+      "name": "Worker VM 1",
+      "description": "Kubernetes worker."
+    },
+    {
+      "unique-id": "worker-2",
+      "node-type": "system",
+      "name": "Worker VM 2",
+      "description": "Kubernetes worker."
+    },
+    {
+      "unique-id": "cilium",
+      "node-type": "service",
+      "name": "Cilium",
+      "description": "Cluster networking and service address advertisement."
+    },
+    {
+      "unique-id": "cert-manager",
+      "node-type": "service",
+      "name": "cert-manager",
+      "description": "Requests and renews certificates.",
+      "controls": {
+        "tls-certificates": {
+          "description": "Published services use certificates that renew automatically.",
+          "requirements": [
+            {
+              "requirement-url": "schemas/control-requirement.json",
+              "config": {
+                "control-id": "EXAMPLE-001",
+                "status": "met",
+                "evidence": "Example entry for demonstration."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "external-dns",
+      "node-type": "service",
+      "name": "ExternalDNS",
+      "description": "Creates internal DNS records for services."
+    },
+    {
+      "unique-id": "tunnel-connector",
+      "node-type": "service",
+      "name": "Tunnel connector",
+      "description": "Publishes chosen apps through an outbound tunnel."
+    },
+    {
+      "unique-id": "apps",
+      "node-type": "system",
+      "name": "Applications",
+      "description": "Self-hosted applications."
+    },
+    {
+      "unique-id": "storage-server",
+      "node-type": "system",
+      "name": "Storage server",
+      "description": "Holds application data, separate from the compute hardware."
+    },
+    {
+      "unique-id": "home-automation",
+      "node-type": "service",
+      "name": "Home automation",
+      "description": "Example application."
+    },
+    {
+      "unique-id": "model-server",
+      "node-type": "service",
+      "name": "Model server",
+      "description": "Runs local language models."
+    },
+    {
+      "unique-id": "chat-ui",
+      "node-type": "service",
+      "name": "Chat web UI",
+      "description": "Example application."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "home-user-interacts",
+      "description": "Home users reach apps over the local network.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "home-user",
+          "nodes": [
+            "home-automation",
+            "model-server",
+            "chat-ui"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "remote-user-interacts",
+      "description": "Remote users sign in before reaching apps.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "remote-user",
+          "nodes": [
+            "cloudflare"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "router-device-deployed-in",
+      "description": "Software running on the router.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "router-device",
+          "nodes": [
+            "router-os",
+            "bgp-daemon",
+            "dns-server"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "hypervisor-host-deployed-in",
+      "description": "The hypervisor runs on the host machine.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "hypervisor-host",
+          "nodes": [
+            "hypervisor"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "k8s-cluster-composed-of",
+      "description": "The cluster is made of three virtual machines.",
+      "relationship-type": {
+        "composed-of": {
+          "container": "k8s-cluster",
+          "nodes": [
+            "control-plane",
+            "worker-1",
+            "worker-2"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "hypervisor-deployed-in",
+      "description": "The virtual machines run on the hypervisor.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "hypervisor",
+          "nodes": [
+            "control-plane",
+            "worker-1",
+            "worker-2"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "k8s-cluster-deployed-in",
+      "description": "Platform services running in the cluster.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "k8s-cluster",
+          "nodes": [
+            "cilium",
+            "cert-manager",
+            "external-dns",
+            "tunnel-connector",
+            "apps"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "cilium-to-bgp-daemon",
+      "description": "The cluster advertises service addresses to the router over BGP.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "cilium"
+          },
+          "destination": {
+            "node": "bgp-daemon"
+          }
+        }
+      },
+      "protocol": "TCP"
+    },
+    {
+      "unique-id": "bgp-daemon-to-cilium",
+      "description": "The router forwards traffic for service addresses to the cluster.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "bgp-daemon"
+          },
+          "destination": {
+            "node": "cilium"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "external-dns-to-dns-server",
+      "description": "Creates internal DNS records.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "external-dns"
+          },
+          "destination": {
+            "node": "dns-server"
+          }
+        }
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "unique-id": "cert-manager-to-cloudflare",
+      "description": "Answers the DNS challenge for certificates.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "cert-manager"
+          },
+          "destination": {
+            "node": "cloudflare"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "cert-manager-to-lets-encrypt",
+      "description": "Requests and renews certificates.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "cert-manager"
+          },
+          "destination": {
+            "node": "lets-encrypt"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "tunnel-connector-to-cloudflare",
+      "description": "Outbound tunnel; no inbound ports are opened.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "cloudflare"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "apps-to-storage-server",
+      "description": "Apps store their data on the storage server.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "apps"
+          },
+          "destination": {
+            "node": "storage-server"
+          }
+        }
+      },
+      "protocol": "TCP"
+    },
+    {
+      "unique-id": "apps-composed-of",
+      "description": "Applications in the cluster.",
+      "relationship-type": {
+        "composed-of": {
+          "container": "apps",
+          "nodes": [
+            "home-automation",
+            "model-server",
+            "chat-ui"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-home-automation",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "home-automation"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-chat-ui",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "chat-ui"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "chat-ui-to-model-server",
+      "description": "Sends model requests.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "chat-ui"
+          },
+          "destination": {
+            "node": "model-server"
+          }
+        }
+      },
+      "protocol": "HTTP"
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "flow-remote-access",
+      "name": "Remote access",
+      "description": "How a remote user reaches an app.",
+      "transitions": [
+        {
+          "relationship-unique-id": "remote-user-interacts",
+          "sequence-number": 1,
+          "description": "The user signs in at the public address."
+        },
+        {
+          "relationship-unique-id": "tunnel-connector-to-cloudflare",
+          "sequence-number": 2,
+          "description": "The request travels back down the outbound tunnel.",
+          "direction": "destination-to-source"
+        },
+        {
+          "relationship-unique-id": "tunnel-connector-to-home-automation",
+          "sequence-number": 3,
+          "description": "The connector passes the request to the app."
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-cert-issuance",
+      "name": "Certificate issuance",
+      "description": "How certificates are issued and renewed.",
+      "transitions": [
+        {
+          "relationship-unique-id": "cert-manager-to-lets-encrypt",
+          "sequence-number": 1,
+          "description": "A certificate is ordered."
+        },
+        {
+          "relationship-unique-id": "cert-manager-to-cloudflare",
+          "sequence-number": 2,
+          "description": "The DNS challenge record is published."
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-internal-access",
+      "name": "Internal access",
+      "description": "How a service becomes reachable at home.",
+      "transitions": [
+        {
+          "relationship-unique-id": "cilium-to-bgp-daemon",
+          "sequence-number": 1,
+          "description": "The cluster assigns an address and advertises it."
+        },
+        {
+          "relationship-unique-id": "external-dns-to-dns-server",
+          "sequence-number": 2,
+          "description": "An internal DNS record is created."
+        },
+        {
+          "relationship-unique-id": "home-user-interacts",
+          "sequence-number": 3,
+          "description": "A device at home looks up the name and connects."
+        }
+      ]
+    }
+  ]
+}

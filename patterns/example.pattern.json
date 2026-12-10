@@ -1,0 +1,36 @@
+{
+  "$schema": "https://calm.finos.org/release/1.0/meta/calm.json",
+  "$id": "https://example.invalid/homelab/example.pattern.json",
+  "title": "Example pattern: certificates must be handled",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "contains": {
+        "type": "object",
+        "properties": {
+          "unique-id": {
+            "const": "cert-manager"
+          },
+          "controls": {
+            "type": "object",
+            "required": [
+              "tls-certificates"
+            ]
+          }
+        },
+        "required": [
+          "unique-id",
+          "controls"
+        ]
+      }
+    },
+    "relationships": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

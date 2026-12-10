@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/homelab/control-requirement.json",
+  "title": "Control requirement",
+  "type": "object",
+  "properties": {
+    "control-id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "met",
+        "partial",
+        "unmet",
+        "unknown"
+      ]
+    },
+    "evidence": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "control-id",
+    "status",
+    "evidence"
+  ]
+}
