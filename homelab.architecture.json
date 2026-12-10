@@ -5,97 +5,206 @@
       "unique-id": "home-user",
       "node-type": "actor",
       "name": "Home user",
-      "description": "Someone using the lab from the local network."
+      "description": "Someone using the lab from the local network.",
+      "metadata": [
+        {
+          "layer": "People"
+        }
+      ]
     },
     {
       "unique-id": "remote-user",
       "node-type": "actor",
       "name": "Remote user",
-      "description": "Someone using the lab from elsewhere."
+      "description": "Someone using the lab from elsewhere.",
+      "metadata": [
+        {
+          "layer": "People"
+        }
+      ]
     },
     {
       "unique-id": "cloudflare",
       "node-type": "system",
       "name": "Cloudflare",
-      "description": "DNS, sign-in and tunnels in front of published apps."
+      "description": "DNS, sign-in and tunnels in front of published apps.",
+      "metadata": [
+        {
+          "layer": "Edge",
+          "runs-on": "Cloud service"
+        }
+      ]
     },
     {
       "unique-id": "lets-encrypt",
       "node-type": "system",
       "name": "Certificate authority",
-      "description": "Issues TLS certificates."
+      "description": "Issues TLS certificates.",
+      "metadata": [
+        {
+          "layer": "Edge",
+          "runs-on": "Cloud service"
+        }
+      ]
     },
     {
       "unique-id": "router-device",
       "node-type": "system",
       "name": "Router hardware",
-      "description": "A small computer that runs the home network."
+      "description": "A small computer that runs the home network.",
+      "metadata": [
+        {
+          "layer": "Network",
+          "runs-on": "Physical device"
+        }
+      ]
     },
     {
       "unique-id": "router-os",
       "node-type": "service",
       "name": "OpenWrt",
-      "description": "Router operating system."
+      "description": "Router operating system.",
+      "metadata": [
+        {
+          "layer": "Network",
+          "runs-on": "Router hardware"
+        }
+      ]
     },
     {
       "unique-id": "bgp-daemon",
       "node-type": "service",
       "name": "BGP daemon",
-      "description": "Learns service routes from the cluster."
+      "description": "Learns service routes from the cluster.",
+      "metadata": [
+        {
+          "layer": "Network",
+          "runs-on": "Router hardware"
+        }
+      ]
     },
     {
       "unique-id": "dns-server",
       "node-type": "service",
       "name": "DNS server",
-      "description": "Answers internal names."
+      "description": "Answers internal names.",
+      "metadata": [
+        {
+          "layer": "Network",
+          "runs-on": "Router hardware"
+        }
+      ]
     },
     {
       "unique-id": "hypervisor-host",
       "node-type": "system",
       "name": "Hypervisor host",
-      "description": "Physical machine running the virtual machines."
+      "description": "Physical machine running the virtual machines.",
+      "metadata": [
+        {
+          "layer": "Compute",
+          "runs-on": "Physical device"
+        }
+      ]
     },
     {
       "unique-id": "hypervisor",
       "node-type": "service",
       "name": "Proxmox VE",
-      "description": "Virtualization platform."
+      "description": "Virtualization platform.",
+      "metadata": [
+        {
+          "layer": "Compute",
+          "runs-on": "Hypervisor host"
+        }
+      ]
     },
     {
       "unique-id": "k8s-cluster",
       "node-type": "system",
       "name": "Kubernetes cluster",
-      "description": "Runs the applications."
+      "description": "Runs the applications.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Virtual machines"
+        }
+      ],
+      "controls": {
+        "declarative-deployment": {
+          "description": "Applications are deployed from configuration files.",
+          "requirements": [
+            {
+              "requirement-url": "schemas/control-requirement.json",
+              "config": {
+                "control-id": "EXAMPLE-003",
+                "status": "met",
+                "evidence": "Example entry for demonstration."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "unique-id": "control-plane",
       "node-type": "system",
       "name": "Control plane VM",
-      "description": "Kubernetes control plane."
+      "description": "Kubernetes control plane.",
+      "metadata": [
+        {
+          "layer": "Compute",
+          "runs-on": "Proxmox VE"
+        }
+      ]
     },
     {
       "unique-id": "worker-1",
       "node-type": "system",
       "name": "Worker VM 1",
-      "description": "Kubernetes worker."
+      "description": "Kubernetes worker.",
+      "metadata": [
+        {
+          "layer": "Compute",
+          "runs-on": "Proxmox VE"
+        }
+      ]
     },
     {
       "unique-id": "worker-2",
       "node-type": "system",
       "name": "Worker VM 2",
-      "description": "Kubernetes worker."
+      "description": "Kubernetes worker.",
+      "metadata": [
+        {
+          "layer": "Compute",
+          "runs-on": "Proxmox VE"
+        }
+      ]
     },
     {
       "unique-id": "cilium",
       "node-type": "service",
       "name": "Cilium",
-      "description": "Cluster networking and service address advertisement."
+      "description": "Cluster networking and service address advertisement.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Kubernetes"
+        }
+      ]
     },
     {
       "unique-id": "cert-manager",
       "node-type": "service",
       "name": "cert-manager",
       "description": "Requests and renews certificates.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Kubernetes"
+        }
+      ],
       "controls": {
         "tls-certificates": {
           "description": "Published services use certificates that renew automatically.",
@@ -116,43 +225,130 @@
       "unique-id": "external-dns",
       "node-type": "service",
       "name": "ExternalDNS",
-      "description": "Creates internal DNS records for services."
+      "description": "Creates internal DNS records for services.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Kubernetes"
+        }
+      ],
+      "controls": {
+        "automated-dns-records": {
+          "description": "Internal DNS records are created automatically for services.",
+          "requirements": [
+            {
+              "requirement-url": "schemas/control-requirement.json",
+              "config": {
+                "control-id": "EXAMPLE-005",
+                "status": "met",
+                "evidence": "Example entry for demonstration."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "unique-id": "tunnel-connector",
       "node-type": "service",
       "name": "Tunnel connector",
-      "description": "Publishes chosen apps through an outbound tunnel."
+      "description": "Publishes chosen apps through an outbound tunnel.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Kubernetes"
+        }
+      ],
+      "controls": {
+        "outbound-only-publishing": {
+          "description": "Apps are published through an outbound tunnel, with no inbound ports opened.",
+          "requirements": [
+            {
+              "requirement-url": "schemas/control-requirement.json",
+              "config": {
+                "control-id": "EXAMPLE-002",
+                "status": "met",
+                "evidence": "Example entry for demonstration."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "unique-id": "apps",
       "node-type": "system",
       "name": "Applications",
-      "description": "Self-hosted applications."
+      "description": "Self-hosted applications.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
     },
     {
       "unique-id": "storage-server",
       "node-type": "system",
       "name": "Storage server",
-      "description": "Holds application data, separate from the compute hardware."
+      "description": "Holds application data, separate from the compute hardware.",
+      "metadata": [
+        {
+          "layer": "Storage",
+          "runs-on": "Separate device"
+        }
+      ],
+      "controls": {
+        "separate-app-data": {
+          "description": "Application data is stored apart from the compute hardware.",
+          "requirements": [
+            {
+              "requirement-url": "schemas/control-requirement.json",
+              "config": {
+                "control-id": "EXAMPLE-004",
+                "status": "met",
+                "evidence": "Example entry for demonstration."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "unique-id": "home-automation",
       "node-type": "service",
       "name": "Home automation",
-      "description": "Example application."
+      "description": "Example application.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
     },
     {
       "unique-id": "model-server",
       "node-type": "service",
       "name": "Model server",
-      "description": "Runs local language models."
+      "description": "Runs local language models.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
     },
     {
       "unique-id": "chat-ui",
       "node-type": "service",
       "name": "Chat web UI",
-      "description": "Example application."
+      "description": "Example application.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
     }
   ],
   "relationships": [
