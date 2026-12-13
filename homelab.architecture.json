@@ -579,6 +579,30 @@
       ]
     },
     {
+      "unique-id": "tv-sender",
+      "node-type": "service",
+      "name": "TV sender",
+      "description": "Puts media and messages on TVs.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "speech-to-text",
+      "node-type": "service",
+      "name": "Speech to text",
+      "description": "Turns voice commands into text.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
       "unique-id": "hubble-ui",
       "node-type": "service",
       "name": "Hubble UI",
@@ -623,6 +647,30 @@
         {
           "layer": "Platform",
           "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "tvs",
+      "node-type": "system",
+      "name": "TVs",
+      "description": "Screens in the home.",
+      "metadata": [
+        {
+          "layer": "Device",
+          "runs-on": "Home network"
+        }
+      ]
+    },
+    {
+      "unique-id": "ai-service",
+      "node-type": "system",
+      "name": "AI service",
+      "description": "Generates pictures and speech.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Cloud service"
         }
       ]
     }
@@ -872,7 +920,9 @@
             "stirling-pdf",
             "plex",
             "samba",
-            "speedtest-tracker"
+            "speedtest-tracker",
+            "tv-sender",
+            "speech-to-text"
           ]
         }
       }
@@ -1072,6 +1122,66 @@
           },
           "destination": {
             "node": "photo-service"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "home-automation-to-tv-sender",
+      "description": "Sends things to show.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "home-automation"
+          },
+          "destination": {
+            "node": "tv-sender"
+          }
+        }
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "unique-id": "home-automation-to-speech-to-text",
+      "description": "Sends voice for transcription.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "home-automation"
+          },
+          "destination": {
+            "node": "speech-to-text"
+          }
+        }
+      },
+      "protocol": "TCP"
+    },
+    {
+      "unique-id": "tv-sender-to-tvs",
+      "description": "Plays media.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tv-sender"
+          },
+          "destination": {
+            "node": "tvs"
+          }
+        }
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "unique-id": "tv-sender-to-ai-service",
+      "description": "Requests pictures and speech.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tv-sender"
+          },
+          "destination": {
+            "node": "ai-service"
           }
         }
       },
