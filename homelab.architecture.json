@@ -603,6 +603,18 @@
       ]
     },
     {
+      "unique-id": "flying-k8s",
+      "node-type": "service",
+      "name": "Flying K8s",
+      "description": "Sends cluster metrics to a flying toaster visualization.",
+      "metadata": [
+        {
+          "layer": "Monitoring",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
       "unique-id": "reflector",
       "node-type": "service",
       "name": "Reflector",
@@ -634,6 +646,222 @@
       "metadata": [
         {
           "layer": "Application",
+          "runs-on": "Cloud service"
+        }
+      ]
+    },
+    {
+      "unique-id": "catalog",
+      "node-type": "service",
+      "name": "Service catalog",
+      "description": "Lists the running services.",
+      "metadata": [
+        {
+          "layer": "Monitoring",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "gatus",
+      "node-type": "service",
+      "name": "Gatus",
+      "description": "Checks services and sends alerts.",
+      "metadata": [
+        {
+          "layer": "Monitoring",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "cloud-file-copy",
+      "node-type": "service",
+      "name": "Cloud file copy",
+      "description": "Copies cloud files home each night.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "grafana",
+      "node-type": "service",
+      "name": "Grafana",
+      "description": "Dashboards.",
+      "metadata": [
+        {
+          "layer": "Monitoring",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "influxdb",
+      "node-type": "database",
+      "name": "InfluxDB",
+      "description": "Time series database.",
+      "metadata": [
+        {
+          "layer": "Monitoring",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "netatalk",
+      "node-type": "service",
+      "name": "Netatalk",
+      "description": "File server for old Macs.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "netbootxyz",
+      "node-type": "service",
+      "name": "netboot.xyz",
+      "description": "Boots installers over the network.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "netmon",
+      "node-type": "service",
+      "name": "netmon",
+      "description": "Shows who is using the internet connection.",
+      "metadata": [
+        {
+          "layer": "Monitoring",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "pairdrop",
+      "node-type": "service",
+      "name": "PairDrop",
+      "description": "Sends files between devices in the browser.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "minecraft-hub",
+      "node-type": "service",
+      "name": "Minecraft map hub",
+      "description": "Game server with many worlds.",
+      "metadata": [
+        {
+          "layer": "Application",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "updog-influx",
+      "node-type": "service",
+      "name": "Outage history sync",
+      "description": "Copies outage records into the database.",
+      "metadata": [
+        {
+          "layer": "Monitoring",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "argocd",
+      "node-type": "service",
+      "name": "Argo CD",
+      "description": "Deploys what is merged in git.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Kubernetes"
+        }
+      ]
+    },
+    {
+      "unique-id": "github",
+      "node-type": "system",
+      "name": "GitHub",
+      "description": "Holds the application definitions.",
+      "metadata": [
+        {
+          "layer": "Edge",
+          "runs-on": "Cloud service"
+        }
+      ]
+    },
+    {
+      "unique-id": "semaphore",
+      "node-type": "service",
+      "name": "Semaphore",
+      "description": "Runs Terraform and Ansible jobs.",
+      "metadata": [
+        {
+          "layer": "Platform",
+          "runs-on": "Separate device"
+        }
+      ]
+    },
+    {
+      "unique-id": "updog",
+      "node-type": "service",
+      "name": "Updog",
+      "description": "Records internet outages.",
+      "metadata": [
+        {
+          "layer": "Network",
+          "runs-on": "Router hardware"
+        }
+      ]
+    },
+    {
+      "unique-id": "router-traffic",
+      "node-type": "service",
+      "name": "Router traffic counters",
+      "description": "Counts network usage.",
+      "metadata": [
+        {
+          "layer": "Network",
+          "runs-on": "Router hardware"
+        }
+      ]
+    },
+    {
+      "unique-id": "cloud-drive",
+      "node-type": "system",
+      "name": "Cloud drive",
+      "description": "Cloud file storage.",
+      "metadata": [
+        {
+          "layer": "Edge",
+          "runs-on": "Cloud service"
+        }
+      ]
+    },
+    {
+      "unique-id": "telegram",
+      "node-type": "system",
+      "name": "Telegram",
+      "description": "Receives alerts.",
+      "metadata": [
+        {
+          "layer": "Edge",
           "runs-on": "Cloud service"
         }
       ]
@@ -673,7 +901,9 @@
           "nodes": [
             "router-os",
             "bgp-daemon",
-            "dns-server"
+            "dns-server",
+            "updog",
+            "router-traffic"
           ]
         }
       }
@@ -733,7 +963,8 @@
             "apps",
             "hubble-ui",
             "headlamp",
-            "reflector"
+            "reflector",
+            "argocd"
           ]
         }
       }
@@ -882,8 +1113,20 @@
             "stirling-pdf",
             "samba",
             "speedtest-tracker",
+            "flying-k8s",
             "tv-sender",
-            "speech-to-text"
+            "speech-to-text",
+            "catalog",
+            "gatus",
+            "cloud-file-copy",
+            "grafana",
+            "influxdb",
+            "netatalk",
+            "netbootxyz",
+            "netmon",
+            "pairdrop",
+            "minecraft-hub",
+            "updog-influx"
           ]
         }
       }
@@ -1147,6 +1390,255 @@
         }
       },
       "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "tunnel-connector-to-grafana",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "grafana"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-netbootxyz",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "netbootxyz"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "tunnel-connector-to-pairdrop",
+      "description": "Publishes an app through the tunnel.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "tunnel-connector"
+          },
+          "destination": {
+            "node": "pairdrop"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "argocd-to-github",
+      "description": "Reads the application definitions.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "argocd"
+          },
+          "destination": {
+            "node": "github"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "cloud-file-copy-to-cloud-drive",
+      "description": "Copies files nightly.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "cloud-file-copy"
+          },
+          "destination": {
+            "node": "cloud-drive"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "cloud-file-copy-to-storage-server",
+      "description": "Stores the copy.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "cloud-file-copy"
+          },
+          "destination": {
+            "node": "storage-server"
+          }
+        }
+      },
+      "protocol": "TCP"
+    },
+    {
+      "unique-id": "grafana-to-influxdb",
+      "description": "Queries history.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "grafana"
+          },
+          "destination": {
+            "node": "influxdb"
+          }
+        }
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "unique-id": "speedtest-tracker-to-influxdb",
+      "description": "Stores speed test results.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "speedtest-tracker"
+          },
+          "destination": {
+            "node": "influxdb"
+          }
+        }
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "unique-id": "updog-influx-to-updog",
+      "description": "Reads outage records.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "updog-influx"
+          },
+          "destination": {
+            "node": "updog"
+          }
+        }
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "unique-id": "updog-influx-to-influxdb",
+      "description": "Writes outage records.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "updog-influx"
+          },
+          "destination": {
+            "node": "influxdb"
+          }
+        }
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "unique-id": "netmon-to-router-traffic",
+      "description": "Reads usage figures.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "netmon"
+          },
+          "destination": {
+            "node": "router-traffic"
+          }
+        }
+      },
+      "protocol": "TCP"
+    },
+    {
+      "unique-id": "gatus-to-catalog",
+      "description": "Asks which services exist.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "gatus"
+          },
+          "destination": {
+            "node": "catalog"
+          }
+        }
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "unique-id": "gatus-to-telegram",
+      "description": "Sends alerts.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "gatus"
+          },
+          "destination": {
+            "node": "telegram"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "semaphore-to-hypervisor",
+      "description": "Runs infrastructure jobs.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "semaphore"
+          },
+          "destination": {
+            "node": "hypervisor"
+          }
+        }
+      },
+      "protocol": "TCP"
+    },
+    {
+      "unique-id": "semaphore-to-github",
+      "description": "Reads playbooks.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "semaphore"
+          },
+          "destination": {
+            "node": "github"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "storage-server-deployed-in",
+      "description": "Semaphore runs on the storage server.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "storage-server",
+          "nodes": [
+            "semaphore"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "flying-k8s-to-cloudflare",
+      "description": "Uploads cluster metrics.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "flying-k8s"
+          },
+          "destination": {
+            "node": "cloudflare"
+          }
+        }
+      },
+      "protocol": "HTTPS"
     }
   ],
   "flows": [
@@ -1209,6 +1701,18 @@
           "relationship-unique-id": "home-user-interacts",
           "sequence-number": 3,
           "description": "A device at home looks up the name and connects."
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-deploy",
+      "name": "Deploying a change",
+      "description": "How a merged change reaches the cluster.",
+      "transitions": [
+        {
+          "relationship-unique-id": "argocd-to-github",
+          "sequence-number": 1,
+          "description": "Argo CD reads the merged change and applies it."
         }
       ]
     }
