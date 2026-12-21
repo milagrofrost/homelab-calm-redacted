@@ -435,30 +435,6 @@
       ]
     },
     {
-      "unique-id": "minecraft",
-      "node-type": "service",
-      "name": "Minecraft",
-      "description": "Game server.",
-      "metadata": [
-        {
-          "layer": "Application",
-          "runs-on": "Kubernetes"
-        }
-      ]
-    },
-    {
-      "unique-id": "minecraft-2",
-      "node-type": "service",
-      "name": "Minecraft (second world)",
-      "description": "Game server.",
-      "metadata": [
-        {
-          "layer": "Application",
-          "runs-on": "Kubernetes"
-        }
-      ]
-    },
-    {
       "unique-id": "mosquitto",
       "node-type": "service",
       "name": "Mosquitto",
@@ -535,18 +511,6 @@
       "node-type": "service",
       "name": "Stirling PDF",
       "description": "PDF tools.",
-      "metadata": [
-        {
-          "layer": "Application",
-          "runs-on": "Kubernetes"
-        }
-      ]
-    },
-    {
-      "unique-id": "plex",
-      "node-type": "service",
-      "name": "Plex",
-      "description": "Media server.",
       "metadata": [
         {
           "layer": "Application",
@@ -909,8 +873,6 @@
             "home-automation",
             "photo-sync",
             "watchyourlan",
-            "minecraft",
-            "minecraft-2",
             "mosquitto",
             "mybibliotheca",
             "library-database",
@@ -918,7 +880,6 @@
             "model-server",
             "chat-ui",
             "stirling-pdf",
-            "plex",
             "samba",
             "speedtest-tracker",
             "tv-sender",
