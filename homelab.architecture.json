@@ -546,7 +546,7 @@
       "unique-id": "tv-sender",
       "node-type": "service",
       "name": "TV sender",
-      "description": "Puts media and messages on TVs.",
+      "description": "Puts media, messages and live video on TVs.",
       "metadata": [
         {
           "layer": "Application",
